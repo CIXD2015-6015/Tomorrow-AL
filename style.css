@@ -25,7 +25,8 @@ body {
 
 .page {
     --box-bottom: 5px;
-    --piece-size: clamp(13px, 6.6cqw, 24px);
+    --box-height: clamp(76px, 30.4cqw, 120px);
+    --pile-unit: min(1cqw, calc((100cqh - var(--box-height) - 22px) / 88));
     position: relative;
     isolation: isolate;
     container-type: size;
@@ -48,6 +49,7 @@ h1 {
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: -.035em;
+    text-shadow: 0 1px 5px #18181870;
     pointer-events: none;
 }
 
@@ -76,15 +78,15 @@ h1 {
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.shape.half-circle {
-    clip-path: ellipse(50% 100% at 50% 0%);
+.shape.piled {
+    --piece-size: calc(var(--width) * var(--pile-unit));
+    top: auto;
+    bottom: calc(var(--box-bottom) + var(--box-height) + var(--y) * var(--pile-unit));
+    left: calc(var(--x) * 1cqw - var(--piece-size) / 2);
+    width: var(--piece-size);
 }
 
 .shape.falling {
-    top: auto;
-    bottom: calc(var(--box-bottom) + 6px);
-    left: calc(var(--x) * 1cqw - var(--piece-size) / 2);
-    width: var(--piece-size);
     animation: drop var(--duration) cubic-bezier(.36, .02, .67, 1) var(--delay) both;
 }
 
@@ -98,10 +100,9 @@ h1 {
     position: absolute;
     z-index: 1;
     inset: auto 4px var(--box-bottom);
-    height: clamp(76px, 30.4cqw, 120px);
-    padding-bottom: calc(var(--piece-size) + 10px);
+    height: var(--box-height);
     border-radius: clamp(20px, 8cqw, 29px);
-    background: #f0f0f0;
+    background: #ebebeb;
     box-shadow: 0 1px 0 #d2d2d2;
     cursor: text;
 }
@@ -110,7 +111,7 @@ h1 {
     display: block;
     width: 100%;
     height: 100%;
-    padding: 9px 14px 1px;
+    padding: 10px 16px 7px;
     border: 0;
     border-radius: inherit;
     outline: 0;
@@ -118,7 +119,7 @@ h1 {
     color: #292929;
     font-family: inherit;
     font-size: clamp(16px, 5cqw, 18px);
-    line-height: 1.25;
+    line-height: 1.18;
     resize: none;
 }
 
