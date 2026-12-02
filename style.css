@@ -100,7 +100,6 @@ h1 {
     background: #f0f0f0;
     box-shadow: 0 1px 0 #d2d2d2;
     color: #292929;
-    font: 400 clamp(16px, 5cqw, 18px) / 1.4 inherit;
     font-family: inherit;
     font-size: clamp(16px, 5cqw, 18px);
     line-height: 1.4;
@@ -108,7 +107,7 @@ h1 {
 }
 
 #thought::placeholder {
-    color: #777;
+    color: #6d6d6d;
     opacity: 1;
 }
 
