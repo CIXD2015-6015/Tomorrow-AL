@@ -373,20 +373,19 @@ p, h1, h2 { margin: 0; }
     .topbar-inner { min-height: 62px; padding-inline: 18px; }
     .intro h1 { font-size: clamp(3rem, 12vw, 4.4rem); }
     .intro h1 br { display: none; }
+    .intro h1 em::before { content: " "; }
     .intro-copy { margin-top: 14px; max-width: 40ch; }
     .eyebrow { margin-bottom: 10px; }
     .prompt-card { margin-top: 18px; }
-    .composer { display: contents; }
-    .composer > .night-button { order: 4; justify-self: start; margin-top: -5px; }
-    .prompt-card { order: 2; margin-top: 0; }
-    .preview { order: 3; border-radius: 18px; }
+    .preview { border-radius: 18px; }
     .stage { height: clamp(175px, 54vw, 350px); }
-    .shape-field { --tile: clamp(5px, calc(84cqw / var(--units, 12)), 28px); }
+    .shape-field { --tile: clamp(5px, calc(84cqw / var(--units, 12)), min(28px, 8.3cqw)); }
     .preview-header, .preview-footer { padding-inline: 13px; }
 }
 
 @media (max-width: 380px) {
     .preview-header, .preview-actions { gap: 5px; }
+    .preview-header { flex-wrap: wrap; }
     .canvas-button { padding-inline: 6px; }
     .shuffle-icon, .replay-icon { display: none; }
 }
