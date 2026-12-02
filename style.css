@@ -24,9 +24,11 @@ body {
 }
 
 .page {
+    --box-bottom: 5px;
+    --piece-size: clamp(13px, 6.6cqw, 24px);
     position: relative;
     isolation: isolate;
-    container-type: inline-size;
+    container-type: size;
     overflow: hidden;
     width: min(100%, 480px);
     height: min(calc(100vh - 27px), 650px);
@@ -38,7 +40,7 @@ body {
 h1 {
     position: absolute;
     inset: 6.6cqw 0 auto;
-    z-index: 1;
+    z-index: 3;
     margin: 0;
     color: #fff;
     text-align: center;
@@ -52,6 +54,7 @@ h1 {
 .shapes {
     position: absolute;
     inset: 0;
+    z-index: 2;
     pointer-events: none;
 }
 
@@ -78,31 +81,44 @@ h1 {
 }
 
 .shape.falling {
+    top: auto;
+    bottom: calc(var(--box-bottom) + 6px);
+    left: calc(var(--x) * 1cqw - var(--piece-size) / 2);
+    width: var(--piece-size);
     animation: drop var(--duration) cubic-bezier(.36, .02, .67, 1) var(--delay) both;
 }
 
 @keyframes drop {
-    0% { transform: translate(var(--drift), -62cqw) rotate(calc(var(--tilt) - 115deg)); }
-    83% { transform: translateY(1.3cqw) rotate(calc(var(--tilt) + 6deg)); }
+    0% { transform: translate(var(--drift), -100cqh) rotate(calc(var(--tilt) - 115deg)); }
+    84% { transform: translateY(2px) rotate(calc(var(--tilt) + 6deg)); }
     100% { transform: translateY(0) rotate(var(--tilt)); }
 }
 
-#thought {
+.thought-box {
     position: absolute;
-    z-index: 2;
-    inset: auto 4px 5px;
-    width: calc(100% - 8px);
+    z-index: 1;
+    inset: auto 4px var(--box-bottom);
     height: clamp(76px, 30.4cqw, 120px);
-    padding: 11px 14px;
-    border: 0;
+    padding-bottom: calc(var(--piece-size) + 10px);
     border-radius: clamp(20px, 8cqw, 29px);
-    outline-offset: -2px;
     background: #f0f0f0;
     box-shadow: 0 1px 0 #d2d2d2;
+    cursor: text;
+}
+
+#thought {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 9px 14px 1px;
+    border: 0;
+    border-radius: inherit;
+    outline: 0;
+    background: transparent;
     color: #292929;
     font-family: inherit;
     font-size: clamp(16px, 5cqw, 18px);
-    line-height: 1.4;
+    line-height: 1.25;
     resize: none;
 }
 
@@ -111,8 +127,9 @@ h1 {
     opacity: 1;
 }
 
-#thought:focus-visible {
+.thought-box:focus-within {
     outline: 2px solid var(--blue);
+    outline-offset: -2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
