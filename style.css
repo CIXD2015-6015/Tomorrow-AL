@@ -151,6 +151,7 @@ textarea {
     z-index: 10;
     width: min(520px, calc(100% - 32px));
     min-height: 360px;
+    max-height: calc(100dvh - 112px);
     display: flex;
     flex-direction: column;
     padding: 32px;
@@ -244,6 +245,7 @@ textarea {
 .night-card {
     width: min(420px, calc(100% - 32px));
     min-height: 420px;
+    max-height: calc(100dvh - 32px);
     display: flex;
     flex-direction: column;
     align-items: center;
