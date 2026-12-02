@@ -12,9 +12,16 @@
     <main class="page">
         <div class="shapes" id="shapes" aria-hidden="true"></div>
         <h1>Tomorrow</h1>
-        <label class="thought-box" for="thought">
+        <div class="thought-box">
             <textarea id="thought" rows="2" aria-label="Tomorrow I want to" placeholder="Tomorrow I want to..."></textarea>
-        </label>
+            <button id="good-night" class="good-night" type="button" hidden>Good night</button>
+        </div>
     </main>
+    <dialog id="night-screen" class="night-screen" aria-labelledby="night-title">
+        <h2 id="night-title">Rest well.</h2>
+        <form method="dialog">
+            <button class="good-night" type="submit">One more thought</button>
+        </form>
+    </dialog>
 </body>
 </html>

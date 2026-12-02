@@ -85,13 +85,16 @@ h1 {
     border-radius: clamp(20px, 8cqw, 29px);
     background: #ebebeb;
     box-shadow: 0 1px 0 #d2d2d2;
-    cursor: text;
+}
+
+.thought-box:has(.good-night:not([hidden])) {
+    height: calc(var(--box-height) + 45px);
 }
 
 #thought {
     display: block;
     width: 100%;
-    height: 100%;
+    height: var(--box-height);
     padding: 10px 16px 7px;
     border: 0;
     border-radius: inherit;
@@ -112,4 +115,53 @@ h1 {
 .thought-box:focus-within {
     outline: 2px solid var(--blue);
     outline-offset: -2px;
+}
+
+.good-night {
+    min-height: 36px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 999px;
+    background: #24283e;
+    color: #fff;
+    font: 600 .875rem inherit;
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.thought-box .good-night {
+    position: absolute;
+    right: 10px;
+    bottom: 7px;
+}
+
+.good-night:hover {
+    background: #383f5c;
+}
+
+.good-night:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.night-screen {
+    width: min(320px, calc(100% - 32px));
+    padding: 32px 22px;
+    border: 0;
+    border-radius: 24px;
+    background: #f7f7f7;
+    color: #24283e;
+    text-align: center;
+}
+
+.night-screen::backdrop {
+    background: #151a30b8;
+}
+
+.night-screen h2 {
+    margin: 0 0 18px;
+    font-size: 1.8rem;
+    font-weight: 600;
 }
