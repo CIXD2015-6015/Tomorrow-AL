@@ -1,3 +1,4 @@
+/* Palettes, type, and the daylight-to-night transition */
 @property --dusk {
     syntax: "<percentage>";
     inherits: true;
@@ -30,18 +31,19 @@
     --mauve: color-mix(in srgb, var(--golden-mauve), var(--eclipse-indigo) var(--eclipse));
     --night-text: #f7f6ff;
     --night-accent: color-mix(in srgb, var(--eclipse-mist) 35%, white);
+    --page-padding: clamp(10px, 3vw, 30px);
     transition: --dusk 850ms cubic-bezier(.22, .65, .3, 1);
 }
 
 * { box-sizing: border-box; }
 
+/* Page and canvas */
 body {
     display: grid;
     place-items: center;
-    min-height: 100vh;
     min-height: 100dvh;
     margin: 0;
-    padding: clamp(10px, 3vw, 30px);
+    padding: var(--page-padding);
     background:
         radial-gradient(ellipse at 16% 0%, color-mix(in srgb, var(--golden-amber) 28%, white), transparent 57%),
         radial-gradient(ellipse at 100% 100%, var(--golden-mauve), transparent 57%),
@@ -69,8 +71,7 @@ body::before {
     container-type: inline-size;
     overflow: hidden;
     width: min(100%, 600px);
-    height: min(calc(100vh - clamp(20px, 6vw, 60px)), 760px);
-    height: min(calc(100dvh - clamp(20px, 6vw, 60px)), 760px);
+    height: min(calc(100dvh - 2 * var(--page-padding)), 760px);
     min-height: 310px;
     border: 1px solid color-mix(in srgb, #ffffffdb, var(--eclipse-dusk) var(--eclipse));
     border-radius: clamp(25px, 6vw, 40px);
@@ -85,6 +86,7 @@ body::before {
     transition: box-shadow 360ms ease;
 }
 
+/* Writing view and Good night button */
 .writing {
     position: absolute;
     inset: 0;
@@ -190,31 +192,6 @@ body::before {
     outline-offset: 3px;
 }
 
-.shapes {
-    position: absolute;
-    inset: var(--masthead-height) 0 0;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-    transition: opacity 370ms ease;
-}
-
-.shape {
-    position: absolute;
-    aspect-ratio: 1;
-    background: var(--color);
-    background: linear-gradient(145deg,
-        color-mix(in srgb, var(--color) 77%, white),
-        var(--color) 64%,
-        color-mix(in srgb, var(--color) 86%, var(--eclipse-midnight)));
-    box-shadow: inset 0 1px 1px #ffffff54, 0 4px 9px #27275720;
-    transform: rotate(var(--tilt));
-}
-
-.shape.circle { border-radius: 50%; }
-.shape.rectangle { border-radius: 7%; }
-.shape.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-
 .thought-box {
     position: absolute;
     inset: auto var(--gutter) var(--box-bottom);
@@ -243,7 +220,6 @@ body::before {
     font-weight: 650;
 }
 
-
 #thought {
     flex: 1;
     width: 100%;
@@ -262,6 +238,32 @@ body::before {
 #thought::placeholder { color: var(--muted); }
 #thought:focus-visible { outline-offset: -3px; }
 
+/* Falling shapes */
+.shapes {
+    position: absolute;
+    inset: var(--masthead-height) 0 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 370ms ease;
+}
+
+.shape {
+    position: absolute;
+    aspect-ratio: 1;
+    background: linear-gradient(145deg,
+        color-mix(in srgb, var(--color) 77%, white),
+        var(--color) 64%,
+        color-mix(in srgb, var(--color) 86%, var(--eclipse-midnight)));
+    box-shadow: inset 0 1px 1px #ffffff54, 0 4px 9px #27275720;
+    transform: rotate(var(--tilt));
+}
+
+.shape.circle { border-radius: 50%; }
+.shape.rectangle { border-radius: 7%; }
+.shape.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* Night view and morning reset */
 .page.is-night { box-shadow: 0 30px 80px #0f0e4754, 0 8px 22px #0f0e4724; }
 .is-night .writing { opacity: 0; }
 .is-night .shapes { opacity: .1; }
@@ -450,6 +452,7 @@ body::before {
     outline-offset: 3px;
 }
 
+/* Short screens and reduced motion */
 @media (max-height: 440px) {
     .night-screen { gap: 14px; }
     .night-sky { height: 46px; margin-bottom: 7px; }
