@@ -3,87 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f6fc">
-    <meta name="description" content="Turn a thought for tomorrow into colorful falling shapes.">
-    <title>Tomorrow · Shape Studio</title>
+    <meta name="theme-color" content="#f2f2f2">
+    <title>Tomorrow</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <div class="brand">
-                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span>Tomorrow</span>
-            </div>
-            <p id="day-label" class="day-label"></p>
-        </div>
-    </header>
-
-    <main class="workspace">
-        <section class="composer" aria-labelledby="studio-title">
-            <div class="intro">
-                <p class="eyebrow">Shape Studio</p>
-                <h1 id="studio-title">Make type<br> <em>fall.</em></h1>
-                <p class="intro-copy">Type a thought for tomorrow and watch colorful shapes fall into place, one letter at a time.</p>
-            </div>
-
-            <div class="prompt-card">
-                <label for="reflection-input">I want to…</label>
-                <textarea id="reflection-input" rows="3" maxlength="180" placeholder="Type something here" aria-describedby="word-count"></textarea>
-                <div class="prompt-footer">
-                    <span id="word-count">0 / 180</span>
-                    <button id="clear-button" class="text-button" type="button" disabled>Clear</button>
-                </div>
-            </div>
-
-            <button id="good-night-button" class="night-button" type="button">
-                <span class="moon" aria-hidden="true"></span>
-                Good night
-            </button>
-        </section>
-
-        <section class="preview" aria-labelledby="preview-title">
-            <div class="preview-header">
-                <div class="preview-heading">
-                    <span class="live-dot" aria-hidden="true"></span>
-                    <h2 id="preview-title">Live canvas</h2>
-                </div>
-                <div class="preview-actions">
-                    <button id="shuffle-button" class="canvas-button" type="button">
-                        <span class="shuffle-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                        Shuffle colors
-                    </button>
-                    <button id="replay-button" class="canvas-button" type="button">
-                        <span class="replay-icon" aria-hidden="true">↻</span>
-                        Replay
-                    </button>
-                </div>
-            </div>
-
-            <div class="stage" id="stage">
-                <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                <div id="shape-field" class="shape-field" aria-hidden="true"></div>
-            </div>
-
-            <div class="preview-footer">
-                <div class="swatches" id="swatches" aria-hidden="true">
-                    <i class="circle"></i><i class="triangle"></i><i class="square"></i><i class="diamond"></i><i class="round-square"></i>
-                </div>
-                <p id="preview-caption">Sample · HI</p>
-            </div>
-        </section>
+    <main class="page">
+        <div class="shapes" id="shapes" aria-hidden="true"></div>
+        <h1>Tomorrow</h1>
+        <textarea id="thought" rows="2" aria-label="Tomorrow I want to" placeholder="Tomorrow I want to..."></textarea>
     </main>
-
-    <dialog id="night-screen" class="night-screen" aria-labelledby="night-title">
-        <div class="night-card">
-            <span class="night-moon moon" aria-hidden="true"></span>
-            <h2 id="night-title">Rest well.</h2>
-            <p id="night-message" hidden></p>
-            <form method="dialog">
-                <button id="back-button" class="night-button" type="submit">One more thought</button>
-            </form>
-        </div>
-    </dialog>
 </body>
 </html>
