@@ -11,19 +11,31 @@
 <body>
     <main class="page">
         <div class="shapes" id="shapes" aria-hidden="true"></div>
-        <header class="page-heading">
-            <h1>Tomorrow</h1>
-            <button id="good-night" type="button" aria-haspopup="dialog" inert>Good night</button>
-        </header>
-        <div class="thought-box">
-            <textarea id="thought" rows="2" aria-label="Tomorrow I want to" placeholder="Tomorrow I want to..."></textarea>
+        <div id="writing" class="writing">
+            <header class="page-heading">
+                <h1>Tomorrow</h1>
+                <button id="good-night" type="button" inert>Good night</button>
+            </header>
+            <div class="thought-box">
+                <textarea id="thought" rows="2" aria-label="Tomorrow I want to" placeholder="Tomorrow I want to..."></textarea>
+            </div>
         </div>
+        <section id="night-screen" class="night-screen" aria-labelledby="night-title" inert>
+            <div class="night-farewell">
+                <div class="night-sky" aria-hidden="true">
+                    <span class="crescent"></span>
+                    <i></i><i></i><i></i>
+                </div>
+                <h2 id="night-title" tabindex="-1">See you<br> tomorrow<span>.</span></h2>
+            </div>
+            <div class="night-actions">
+                <section class="night-note" aria-labelledby="night-note-label">
+                    <h3 id="night-note-label">For tomorrow</h3>
+                    <p id="night-thought" tabindex="0"></p>
+                </section>
+                <button id="back-to-writing" type="button">Back to writing</button>
+            </div>
+        </section>
     </main>
-    <dialog id="night-screen" class="night-screen" aria-labelledby="night-title">
-        <h2 id="night-title">Rest well.</h2>
-        <form method="dialog">
-            <button class="good-night" type="submit">One more thought</button>
-        </form>
-    </dialog>
 </body>
 </html>
