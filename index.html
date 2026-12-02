@@ -11,10 +11,12 @@
 <body>
     <main class="page">
         <div class="shapes" id="shapes" aria-hidden="true"></div>
-        <h1>Tomorrow</h1>
+        <header class="page-heading">
+            <h1>Tomorrow</h1>
+            <button id="good-night" type="button" aria-haspopup="dialog" inert>Good night</button>
+        </header>
         <div class="thought-box">
             <textarea id="thought" rows="2" aria-label="Tomorrow I want to" placeholder="Tomorrow I want to..."></textarea>
-            <button id="good-night" class="good-night" type="button" hidden>Good night</button>
         </div>
     </main>
     <dialog id="night-screen" class="night-screen" aria-labelledby="night-title">

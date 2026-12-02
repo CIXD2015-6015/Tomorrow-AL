@@ -37,11 +37,12 @@ body {
     background: #fff;
 }
 
-h1 {
+.page-heading {
     position: absolute;
-    inset: 6.6cqw 0 auto;
+    inset: calc(6.6cqw - 7px) 0 auto;
     z-index: 3;
-    margin: 0;
+    display: grid;
+    place-items: center;
     color: #fff;
     text-align: center;
     font-size: clamp(20px, 8.4cqw, 36px);
@@ -50,6 +51,49 @@ h1 {
     letter-spacing: -.035em;
     text-shadow: 0 1px 5px #18181870;
     pointer-events: none;
+}
+
+.page-heading h1,
+.page-heading button {
+    grid-area: 1 / 1;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    transition: opacity 240ms ease, transform 280ms ease, background-color 180ms ease;
+}
+
+.page-heading button {
+    min-height: 44px;
+    padding: 3px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #24283ed9;
+    color: #fff;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.page-heading button:hover {
+    background: #24283e;
+}
+
+.page-heading button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.page-heading button[inert],
+.page-heading:has(button:not([inert])) h1 {
+    opacity: 0;
+}
+
+.page-heading button[inert] {
+    transform: translateY(5px);
+    pointer-events: none;
+}
+
+.page-heading:has(button:not([inert])) h1 {
+    transform: translateY(-5px);
 }
 
 .shapes {
@@ -85,10 +129,9 @@ h1 {
     border-radius: clamp(20px, 8cqw, 29px);
     background: #ebebeb;
     box-shadow: 0 1px 0 #d2d2d2;
-}
-
-.thought-box:has(.good-night:not([hidden])) {
-    height: calc(var(--box-height) + 45px);
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: outline-color 180ms ease;
 }
 
 #thought {
@@ -113,8 +156,7 @@ h1 {
 }
 
 .thought-box:focus-within {
-    outline: 2px solid var(--blue);
-    outline-offset: -2px;
+    outline-color: var(--blue);
 }
 
 .good-night {
@@ -128,12 +170,7 @@ h1 {
     font-size: .875rem;
     font-weight: 600;
     cursor: pointer;
-}
-
-.thought-box .good-night {
-    position: absolute;
-    right: 10px;
-    bottom: 7px;
+    transition: background-color 180ms ease;
 }
 
 .good-night:hover {
@@ -153,14 +190,47 @@ h1 {
     background: #f7f7f7;
     color: #24283e;
     text-align: center;
+    opacity: 0;
+    transform: translateY(9px) scale(.98);
+    transition: opacity 220ms ease, transform 260ms ease,
+        display 260ms allow-discrete, overlay 260ms allow-discrete;
+}
+
+.night-screen[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 
 .night-screen::backdrop {
+    background: transparent;
+    transition: background-color 240ms ease, display 260ms allow-discrete,
+        overlay 260ms allow-discrete;
+}
+
+.night-screen[open]::backdrop {
     background: #151a30b8;
+}
+
+@starting-style {
+    .night-screen[open] {
+        opacity: 0;
+        transform: translateY(9px) scale(.98);
+    }
+
+    .night-screen[open]::backdrop {
+        background: transparent;
+    }
 }
 
 .night-screen h2 {
     margin: 0 0 18px;
     font-size: 1.8rem;
     font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-heading h1, .page-heading button, .thought-box, .good-night,
+    .night-screen, .night-screen::backdrop {
+        transition: none;
+    }
 }
