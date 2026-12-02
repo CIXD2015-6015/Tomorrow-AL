@@ -26,10 +26,9 @@ body {
 .page {
     --box-bottom: 5px;
     --box-height: clamp(76px, 30.4cqw, 120px);
-    --pile-unit: min(1cqw, calc((100cqh - var(--box-height) - 22px) / 88));
     position: relative;
     isolation: isolate;
-    container-type: size;
+    container-type: inline-size;
     overflow: hidden;
     width: min(100%, 480px);
     height: min(calc(100vh - 27px), 650px);
@@ -78,24 +77,6 @@ h1 {
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.shape.piled {
-    --piece-size: calc(var(--width) * var(--pile-unit));
-    top: auto;
-    bottom: calc(var(--box-bottom) + var(--box-height) + var(--y) * var(--pile-unit));
-    left: calc(var(--x) * 1cqw - var(--piece-size) / 2);
-    width: var(--piece-size);
-}
-
-.shape.falling {
-    animation: drop var(--duration) cubic-bezier(.36, .02, .67, 1) var(--delay) both;
-}
-
-@keyframes drop {
-    0% { transform: translate(var(--drift), -100cqh) rotate(calc(var(--tilt) - 115deg)); }
-    84% { transform: translateY(2px) rotate(calc(var(--tilt) + 6deg)); }
-    100% { transform: translateY(0) rotate(var(--tilt)); }
-}
-
 .thought-box {
     position: absolute;
     z-index: 1;
@@ -131,8 +112,4 @@ h1 {
 .thought-box:focus-within {
     outline: 2px solid var(--blue);
     outline-offset: -2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .shape.falling { animation: none; }
 }
