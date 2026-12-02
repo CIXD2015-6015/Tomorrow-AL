@@ -3,20 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tomorrow</title>
+    <meta name="theme-color" content="#ededed">
+    <title>Tomorrow — Write for later</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h2>TOMORROW</h2>
-    <section id="shapes">
-        <h2>Shapes</h2>
-        <div class="triangle"></div>
-        <div class="square"></div>
-        <div class="circle"></div>
-    </section>
-    <footer>
-        <h2>Write Here</h2>
+    <header class="masthead">
+        <h1>TOMORROW</h1>
+        <button id="replay" class="replay" type="button" aria-label="Replay shape animation">
+            Replay
+        </button>
+    </header>
+
+    <main id="shapes" aria-label="Falling shapes">
+        <div class="shape triangle" aria-label="Red triangle"></div>
+        <div class="shape square" aria-label="Blue square"></div>
+        <div class="shape circle" aria-label="Yellow circle"></div>
+    </main>
+
+    <footer class="writer">
+        <label for="tomorrow-note">Write Here</label>
+        <textarea
+            id="tomorrow-note"
+            name="tomorrow-note"
+            rows="3"
+            placeholder="What would you like to remember?"
+            aria-label="Write something for tomorrow"
+        ></textarea>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
 

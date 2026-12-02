@@ -4,13 +4,199 @@ body {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    font-family: Arial, sans-serif;
+    overflow: hidden;
+    color: #111;
+    background: #fafafa;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-h2 {
-    color: white;
-    font-size: 15px;
-    padding: 10px;
+.masthead {
+    position: relative;
+    z-index: 10;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dddddd;
+}
+
+.masthead h1 {
+    margin: 0;
+    color: #111;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.16em;
+}
+
+.replay {
+    position: absolute;
+    right: 12px;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 10px;
+    color: #111;
+    background: rgba(255, 255, 255, 0.75);
+    font: 700 11px/1 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.replay:hover {
+    background: #fff;
+}
+
+.replay:active {
+    transform: scale(0.96);
+}
+
+.replay:focus-visible,
+.writer textarea:focus-visible {
+    outline: 3px solid #2864d2;
+    outline-offset: 2px;
+}
+
+#shapes {
+    position: relative;
+    flex: 1;
+    min-height: 280px;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.shape {
+    position: absolute;
+    z-index: 2;
+    top: -130px;
+    will-change: transform;
+    animation: fall 3.2s cubic-bezier(0.55, 0.05, 0.85, 0.35) forwards;
+}
+
+.shape.triangle {
+    left: 20%;
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 100px solid #ed1c24;
+    animation-delay: 0.1s;
+}
+
+.shape.square {
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    background: #2864d2;
+    animation-delay: 0.35s;
+}
+
+.shape.circle {
+    left: 80%;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #fff700;
+    animation-delay: 0.6s;
+}
+
+#shapes.replaying .shape {
+    animation: none;
+}
+
+.writer {
+    min-height: 116px;
+    display: grid;
+    grid-template-columns: minmax(120px, 0.3fr) minmax(220px, 1fr);
+    align-items: stretch;
+    border-top: 2px solid #111;
+    background: #fff;
+}
+
+.writer label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 2px solid #111;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.writer textarea {
+    width: 100%;
+    min-height: 116px;
+    box-sizing: border-box;
+    resize: none;
+    border: 0;
+    padding: 24px 28px;
+    color: #111;
+    background: #fff;
+    font: 18px/1.5 Georgia, "Times New Roman", serif;
+}
+
+.writer textarea::placeholder {
+    color: #9a9a9a;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(-50%, 0) rotate(0deg);
+    }
+    70% {
+        transform: translate(-50%, calc(var(--fall-distance, 70vh) * 0.96)) rotate(8deg);
+    }
+    82% {
+        transform: translate(-50%, calc(var(--fall-distance, 70vh) * 1)) rotate(-3deg);
+    }
+    100% {
+        transform: translate(-50%, var(--fall-distance, 70vh)) rotate(0deg);
+    }
+}
+
+@media (max-width: 640px) {
+    #shapes {
+        min-height: 220px;
+    }
+
+    .shape.triangle {
+        border-left-width: 38px;
+        border-right-width: 38px;
+        border-bottom-width: 64px;
+    }
+
+    .shape.square,
+    .shape.circle {
+        width: 64px;
+        height: 64px;
+    }
+
+    .writer {
+        min-height: 104px;
+        grid-template-columns: 112px 1fr;
+    }
+
+    .writer textarea {
+        min-height: 104px;
+        padding: 18px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shape {
+        animation: none;
+        top: auto;
+        bottom: 24px;
+        transform: translateX(-50%);
+    }
+
+    .replay {
+        display: none;
+    }
+}
     text-align: center;
     background-color: rgb(221, 221, 221);
     margin: 0;
