@@ -146,10 +146,10 @@ body {
         transform: translate(-50%, 0) rotate(0deg);
     }
     70% {
-        transform: translate(-50%, calc(var(--fall-distance, 70vh) * 0.96)) rotate(8deg);
+        transform: translate(-50%, calc(var(--fall-distance, 70vh) - 8px)) rotate(8deg);
     }
     82% {
-        transform: translate(-50%, calc(var(--fall-distance, 70vh) * 1)) rotate(-3deg);
+        transform: translate(-50%, calc(var(--fall-distance, 70vh) + 8px)) rotate(-3deg);
     }
     100% {
         transform: translate(-50%, var(--fall-distance, 70vh)) rotate(0deg);
