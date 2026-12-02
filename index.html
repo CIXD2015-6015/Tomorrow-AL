@@ -13,7 +13,7 @@
         <div class="shapes" id="shapes" aria-hidden="true"></div>
         <div id="writing" class="writing">
             <header class="page-heading">
-                <h1>Tomorrow</h1>
+                <h1 id="day-title" tabindex="-1">Tomorrow</h1>
                 <button id="good-night" type="button" inert>
                     <span>Good night</span>
                     <span class="night-mark" aria-hidden="true"></span>
@@ -37,7 +37,10 @@
                     <h3 id="night-note-label">For tomorrow</h3>
                     <p id="night-thought" tabindex="0"></p>
                 </section>
-                <button id="back-to-writing" type="button">Back to writing</button>
+                <button id="start-new-day" type="button">
+                    <span class="dawn-mark" aria-hidden="true"></span>
+                    <span>Start a new day</span>
+                </button>
             </div>
         </section>
     </main>

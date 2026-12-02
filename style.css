@@ -117,6 +117,7 @@ body::before {
     font-size: clamp(2.15rem, 10cqw, 3.85rem);
     font-weight: 700;
     line-height: 1.05;
+    outline: none;
 }
 
 #good-night {
@@ -385,12 +386,16 @@ body::before {
     scrollbar-width: thin;
 }
 
-#back-to-writing {
+#start-new-day {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     min-height: 44px;
-    padding: 0 17px;
-    border: 1px solid #8686ac70;
+    padding: 5px 17px 5px 6px;
+    border: 1px solid #fff1bf99;
     border-radius: 999px;
-    background: var(--night-text);
+    background: #fff4cf;
+    box-shadow: 0 5px 18px #0f0e4752, 0 0 22px #ffbf0024;
     color: var(--eclipse-indigo);
     font: inherit;
     font-size: .875rem;
@@ -399,11 +404,48 @@ body::before {
     transition: background-color 180ms ease, transform 180ms ease;
 }
 
-#back-to-writing:hover { background: var(--night-accent); }
-#back-to-writing:active { transform: scale(.98); }
+#start-new-day:hover {
+    background: #fff9e3;
+    transform: translateY(-2px);
+}
+
+#start-new-day:active { transform: scale(.98); }
+
+.dawn-mark {
+    position: relative;
+    flex: none;
+    width: 31px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffe394, var(--golden-amber));
+    color: #684600;
+}
+
+.dawn-mark::before,
+.dawn-mark::after {
+    position: absolute;
+    left: 50%;
+    background: currentColor;
+    content: "";
+    transform: translateX(-50%);
+}
+
+.dawn-mark::before {
+    bottom: 34%;
+    width: 12px;
+    height: 6px;
+    border-radius: 8px 8px 0 0;
+}
+
+.dawn-mark::after {
+    bottom: 27%;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+}
 
 .night-note p:focus-visible,
-#back-to-writing:focus-visible {
+#start-new-day:focus-visible {
     outline: 2px solid var(--night-accent);
     outline-offset: 3px;
 }
@@ -419,7 +461,7 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
     :root, .page, .writing, .shapes, .page-heading h1, #good-night,
-    .thought-box, .night-screen, #back-to-writing {
+    .thought-box, .night-screen, #start-new-day {
         transition: none;
     }
 }
