@@ -298,6 +298,46 @@ textarea {
     }
 }
 
+@media (max-height: 520px) {
+    .app-shell {
+        grid-template-rows: 56px 1fr;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .prompt-card {
+        min-height: 220px;
+        max-height: calc(100dvh - 72px);
+        padding: 18px 22px;
+    }
+
+    .prompt-kicker {
+        margin-bottom: 12px;
+    }
+
+    .prompt-card label {
+        font-size: 24px;
+    }
+
+    .prompt-card textarea {
+        min-height: 58px;
+        margin-top: 6px;
+        font-size: 18px;
+    }
+
+    .night-card {
+        min-height: 220px;
+        height: calc(100dvh - 24px);
+        padding: 16px 22px;
+    }
+
+    .night-card h2 {
+        font-size: 34px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .shape {
         animation: none;
