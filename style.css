@@ -373,7 +373,6 @@ p, h1, h2 { margin: 0; }
     .topbar-inner { min-height: 62px; padding-inline: 18px; }
     .intro h1 { font-size: clamp(3rem, 12vw, 4.4rem); }
     .intro h1 br { display: none; }
-    .intro h1 em::before { content: " "; }
     .intro-copy { margin-top: 14px; max-width: 40ch; }
     .eyebrow { margin-bottom: 10px; }
     .prompt-card { margin-top: 18px; }
