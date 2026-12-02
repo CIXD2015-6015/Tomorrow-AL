@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#edf2fa">
+    <meta name="theme-color" content="#f2edf8">
     <title>Tomorrow</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -20,11 +20,8 @@
                 </button>
             </header>
             <div class="thought-box">
-                <div class="thought-label">
-                    <label for="thought">Tomorrow I want to…</label>
-                    <span id="letter-progress">0 / 10 letters</span>
-                </div>
-                <textarea id="thought" rows="2" placeholder="Write a thought…" aria-describedby="letter-progress"></textarea>
+                <label class="thought-label" for="thought">Tomorrow I want to…</label>
+                <textarea id="thought" rows="2" placeholder="Write a thought…"></textarea>
             </div>
         </div>
         <section id="night-screen" class="night-screen" aria-labelledby="night-title" inert>
