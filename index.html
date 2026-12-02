@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f2f2f2">
+    <meta name="theme-color" content="#eeede8">
     <title>Tomorrow</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -14,17 +14,24 @@
         <div id="writing" class="writing">
             <header class="page-heading">
                 <h1>Tomorrow</h1>
-                <button id="good-night" type="button" inert>Good night</button>
+                <button id="good-night" type="button" inert>
+                    <span>Good night</span>
+                    <span class="night-mark" aria-hidden="true"></span>
+                </button>
             </header>
             <div class="thought-box">
-                <textarea id="thought" rows="2" aria-label="Tomorrow I want to" placeholder="Tomorrow I want to..."></textarea>
+                <div class="thought-label">
+                    <label for="thought">Tomorrow I want to…</label>
+                    <span id="letter-progress">0 / 10 letters</span>
+                </div>
+                <textarea id="thought" rows="2" placeholder="Write a thought…" aria-describedby="letter-progress"></textarea>
             </div>
         </div>
         <section id="night-screen" class="night-screen" aria-labelledby="night-title" inert>
             <div class="night-farewell">
                 <div class="night-sky" aria-hidden="true">
                     <span class="crescent"></span>
-                    <i></i><i></i><i></i>
+                    <i></i><i></i>
                 </div>
                 <h2 id="night-title" tabindex="-1">See you<br> tomorrow<span>.</span></h2>
             </div>
