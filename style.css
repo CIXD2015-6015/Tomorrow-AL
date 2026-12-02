@@ -58,7 +58,7 @@ body {
 #shapes {
     position: relative;
     flex: 1;
-    min-height: 280px;
+    min-height: 0;
     overflow: hidden;
     background:
         linear-gradient(rgba(17, 17, 17, 0.035) 1px, transparent 1px),
@@ -157,10 +157,6 @@ body {
 }
 
 @media (max-width: 640px) {
-    #shapes {
-        min-height: 220px;
-    }
-
     .shape.triangle {
         border-left-width: 38px;
         border-right-width: 38px;
