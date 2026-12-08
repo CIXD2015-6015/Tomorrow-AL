@@ -9,28 +9,28 @@
     color-scheme: light;
     font-family: "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
     --display-font: ui-rounded, "Arial Rounded MT Bold", "Avenir Next", "Trebuchet MS", sans-serif;
-    --golden-amber: #ffbf00;
-    --golden-gold: #cfb53b;
-    --golden-mauve: #e0b0ff;
-    --golden-cream: #ecebc9;
-    --eclipse-indigo: #272757;
-    --eclipse-mist: #8686ac;
-    --eclipse-dusk: #505081;
-    --eclipse-midnight: #0f0e47;
-    background: var(--golden-cream);
-    color: var(--ink);
-    --ink: #242032;
-    --muted: #51495e;
-    --focus: var(--eclipse-dusk);
+    --color-golden-amber: #ffbf00;
+    --color-golden-gold: #cfb53b;
+    --color-golden-mauve: #e0b0ff;
+    --color-golden-cream: #ecebc9;
+    --color-eclipse-indigo: #272757;
+    --color-eclipse-mist: #8686ac;
+    --color-eclipse-dusk: #505081;
+    --color-eclipse-midnight: #0f0e47;
+    background: var(--color-golden-cream);
+    color: var(--color-ink);
+    --color-ink: #242032;
+    --color-muted: #51495e;
+    --focus: var(--color-eclipse-dusk);
     --dusk: 0%;
     --twilight: clamp(0%, calc(var(--dusk) * 2.5), 100%);
     --eclipse: clamp(0%, calc((var(--dusk) - 37.5%) * 1.6), 100%);
-    --twilight-mist: color-mix(in srgb, var(--golden-mauve) 64%, var(--eclipse-mist));
-    --amber: color-mix(in srgb, var(--golden-amber), var(--eclipse-mist) var(--eclipse));
-    --gold: color-mix(in srgb, var(--golden-gold), var(--eclipse-dusk) var(--eclipse));
-    --mauve: color-mix(in srgb, var(--golden-mauve), var(--eclipse-indigo) var(--eclipse));
-    --night-text: #f7f6ff;
-    --night-accent: color-mix(in srgb, var(--eclipse-mist) 35%, white);
+    --twilight-mist: color-mix(in srgb, var(--color-golden-mauve) 64%, var(--color-eclipse-mist));
+    --amber: color-mix(in srgb, var(--color-golden-amber), var(--color-eclipse-mist) var(--eclipse));
+    --gold: color-mix(in srgb, var(--color-golden-gold), var(--color-eclipse-dusk) var(--eclipse));
+    --mauve: color-mix(in srgb, var(--color-golden-mauve), var(--color-eclipse-indigo) var(--eclipse));
+    --color-night-text: #f7f6ff;
+    --night-accent: color-mix(in srgb, var(--color-eclipse-mist) 35%, white);
     --page-padding: clamp(10px, 3vw, 30px);
     transition: --dusk 850ms cubic-bezier(.22, .65, .3, 1);
 }
@@ -45,17 +45,17 @@ body {
     margin: 0;
     padding: var(--page-padding);
     background:
-        radial-gradient(ellipse at 16% 0%, color-mix(in srgb, var(--golden-amber) 28%, white), transparent 57%),
-        radial-gradient(ellipse at 100% 100%, var(--golden-mauve), transparent 57%),
-        var(--golden-cream);
+        radial-gradient(ellipse at 16% 0%, color-mix(in srgb, var(--color-golden-amber) 28%, white), transparent 57%),
+        radial-gradient(ellipse at 100% 100%, var(--color-golden-mauve), transparent 57%),
+        var(--color-golden-cream);
 }
 
 body::before {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(ellipse at 16% 0%, color-mix(in srgb, var(--twilight-mist), var(--eclipse-dusk) var(--eclipse)), transparent 58%),
-        color-mix(in srgb, var(--twilight-mist), var(--eclipse-midnight) var(--eclipse));
+        radial-gradient(ellipse at 16% 0%, color-mix(in srgb, var(--twilight-mist), var(--color-eclipse-dusk) var(--eclipse)), transparent 58%),
+        color-mix(in srgb, var(--twilight-mist), var(--color-eclipse-midnight) var(--eclipse));
     opacity: var(--twilight);
     pointer-events: none;
     content: "";
@@ -73,15 +73,15 @@ body::before {
     width: min(100%, 600px);
     height: min(calc(100dvh - 2 * var(--page-padding)), 760px);
     min-height: 310px;
-    border: 1px solid color-mix(in srgb, #ffffffdb, var(--eclipse-dusk) var(--eclipse));
+    border: 1px solid color-mix(in srgb, #ffffffdb, var(--color-eclipse-dusk) var(--eclipse));
     border-radius: clamp(25px, 6vw, 40px);
     background:
         radial-gradient(ellipse at 50% 27%,
-            color-mix(in srgb, color-mix(in srgb, #fff4cd, var(--twilight-mist) var(--twilight)), var(--eclipse-dusk) var(--eclipse)),
+            color-mix(in srgb, color-mix(in srgb, #fff4cd, var(--twilight-mist) var(--twilight)), var(--color-eclipse-dusk) var(--eclipse)),
             transparent 62%),
         linear-gradient(180deg,
-            color-mix(in srgb, color-mix(in srgb, #fffaf0, var(--twilight-mist) var(--twilight)), var(--eclipse-indigo) var(--eclipse)),
-            color-mix(in srgb, color-mix(in srgb, #faf9ea, #ecccf1 var(--twilight)), var(--eclipse-midnight) var(--eclipse)));
+            color-mix(in srgb, color-mix(in srgb, #fffaf0, var(--twilight-mist) var(--twilight)), var(--color-eclipse-indigo) var(--eclipse)),
+            color-mix(in srgb, color-mix(in srgb, #faf9ea, #ecccf1 var(--twilight)), var(--color-eclipse-midnight) var(--eclipse)));
     box-shadow: 0 30px 76px #27275725, 0 8px 22px #27275712;
     transition: box-shadow 360ms ease;
 }
@@ -115,7 +115,7 @@ body::before {
 
 .page-heading h1 {
     --heading-light: clamp(0%, calc((var(--eclipse) - 53%) * 40), 100%);
-    color: color-mix(in srgb, var(--ink), var(--night-text) var(--heading-light));
+    color: color-mix(in srgb, var(--color-ink), var(--color-night-text) var(--heading-light));
     font-size: clamp(2.15rem, 10cqw, 3.85rem);
     font-weight: 700;
     line-height: 1.05;
@@ -129,11 +129,11 @@ body::before {
     gap: clamp(8px, 2cqw, 12px);
     min-height: 44px;
     padding: 5px clamp(13px, 3cqw, 20px) 5px clamp(5px, 1.5cqw, 9px);
-    border: 1px solid color-mix(in srgb, var(--golden-cream), var(--eclipse-mist) var(--eclipse));
+    border: 1px solid color-mix(in srgb, var(--color-golden-cream), var(--color-eclipse-mist) var(--eclipse));
     border-radius: 999px;
     background: #ffffffdb;
     box-shadow: 0 5px 16px #2727571a, inset 0 1px 0 #fff;
-    color: var(--eclipse-indigo);
+    color: var(--color-eclipse-indigo);
     font-size: clamp(1.15rem, 5.6cqw, 2.05rem);
     font-weight: 700;
     line-height: 1.1;
@@ -167,8 +167,8 @@ body::before {
     aspect-ratio: 1;
     border-radius: 50%;
     background: linear-gradient(145deg,
-        color-mix(in srgb, var(--golden-mauve), var(--eclipse-mist) var(--eclipse)),
-        var(--eclipse-dusk));
+        color-mix(in srgb, var(--color-golden-mauve), var(--color-eclipse-mist) var(--eclipse)),
+        var(--color-eclipse-dusk));
     box-shadow: inset 0 1px 1px #ffffff66;
 }
 
@@ -197,7 +197,7 @@ body::before {
     display: flex;
     flex-direction: column;
     height: var(--box-height);
-    border: 1px solid color-mix(in srgb, var(--golden-cream), var(--eclipse-mist) var(--eclipse));
+    border: 1px solid color-mix(in srgb, var(--color-golden-cream), var(--color-eclipse-mist) var(--eclipse));
     border-radius: clamp(18px, 5cqw, 26px);
     background: linear-gradient(160deg,
         color-mix(in srgb, #fffdf7, var(--night-accent) var(--dusk)),
@@ -208,13 +208,13 @@ body::before {
 }
 
 .thought-box:focus-within {
-    border-color: var(--eclipse-mist);
+    border-color: var(--color-eclipse-mist);
     box-shadow: 0 8px 25px #50508128;
 }
 
 .thought-label {
     padding: clamp(12px, 3.4cqw, 19px) clamp(12px, 3.6cqw, 21px) 0;
-    color: var(--ink);
+    color: var(--color-ink);
     font-size: .875rem;
     font-weight: 650;
 }
@@ -227,14 +227,14 @@ body::before {
     border: 0;
     border-radius: 0 0 clamp(17px, 4.8cqw, 25px) clamp(17px, 4.8cqw, 25px);
     background: transparent;
-    color: var(--ink);
+    color: var(--color-ink);
     font: inherit;
     font-size: clamp(1rem, 3.55cqw, 1.28rem);
     line-height: 1.4;
     resize: none;
 }
 
-#thought::placeholder { color: var(--muted); }
+#thought::placeholder { color: var(--color-muted); }
 #thought:focus { outline: none; }
 
 /* Falling shapes */
@@ -253,7 +253,7 @@ body::before {
     background: linear-gradient(145deg,
         color-mix(in srgb, var(--color) 77%, white),
         var(--color) 64%,
-        color-mix(in srgb, var(--color) 86%, var(--eclipse-midnight)));
+        color-mix(in srgb, var(--color) 86%, var(--color-eclipse-midnight)));
     box-shadow: inset 0 1px 1px #ffffff54, 0 4px 9px #27275720;
     transform: rotate(var(--tilt));
 }
@@ -279,11 +279,11 @@ body::before {
     padding: clamp(18px, 6.5cqw, 42px);
     overflow: auto;
     color-scheme: dark;
-    color: var(--night-text);
+    color: var(--color-night-text);
     background:
-        radial-gradient(ellipse at 50% 21%, var(--eclipse-dusk), transparent 48%),
-        radial-gradient(ellipse at 90% 95%, var(--eclipse-indigo), transparent 58%),
-        linear-gradient(164deg, var(--eclipse-indigo), var(--eclipse-midnight) 77%);
+        radial-gradient(ellipse at 50% 21%, var(--color-eclipse-dusk), transparent 48%),
+        radial-gradient(ellipse at 90% 95%, var(--color-eclipse-indigo), transparent 58%),
+        linear-gradient(164deg, var(--color-eclipse-indigo), var(--color-eclipse-midnight) 77%);
     opacity: 0;
     transform: translateY(8px);
     transition: opacity 680ms ease, transform 680ms cubic-bezier(.22, .68, .27, 1);
@@ -321,7 +321,16 @@ body::before {
     top: 45%;
     width: clamp(53px, 19cqw, 105px);
     transform: translate(-50%, -50%) rotate(-14deg);
-    background: linear-gradient(155deg, var(--night-text), var(--eclipse-mist));
+    background: linear-gradient(155deg, var(--color-night-text), var(--color-eclipse-mist));
+}
+
+/* The moon is an SVG exported from Figma, so it needs no mask or gradient here. */
+img.crescent {
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+    mask-image: none;
 }
 
 .night-sky i {
@@ -330,14 +339,14 @@ body::before {
     right: 19%;
     width: 13px;
     aspect-ratio: 1;
-    background: var(--night-text);
+    background: var(--color-night-text);
     clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
 }
 
 .night-sky i:nth-of-type(2) {
     inset: 55% auto auto 16%;
     width: 8px;
-    background: var(--eclipse-mist);
+    background: var(--color-eclipse-mist);
 }
 
 #night-title {
@@ -397,7 +406,7 @@ body::before {
     border-radius: 999px;
     background: #fff4cf;
     box-shadow: 0 5px 18px #0f0e4752, 0 0 22px #ffbf0024;
-    color: var(--eclipse-indigo);
+    color: var(--color-eclipse-indigo);
     font: inherit;
     font-size: .875rem;
     font-weight: 650;
@@ -418,7 +427,7 @@ body::before {
     width: 31px;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: linear-gradient(145deg, #ffe394, var(--golden-amber));
+    background: linear-gradient(145deg, #ffe394, var(--color-golden-amber));
     color: #684600;
 }
 
