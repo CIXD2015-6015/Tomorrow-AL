@@ -186,8 +186,7 @@ body::before {
     content: "";
 }
 
-#good-night:focus-visible,
-#thought:focus-visible {
+#good-night:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
 }
@@ -236,7 +235,7 @@ body::before {
 }
 
 #thought::placeholder { color: var(--muted); }
-#thought:focus-visible { outline-offset: -3px; }
+#thought:focus { outline: none; }
 
 /* Falling shapes */
 .shapes {
